@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RPGs de mesa e criatividade</title>
-<meta name="claude:search" content="Site informativo em português sobre RPGs de mesa e criatividade. Tem um guia para começar a jogar, glossário, páginas sobre criatividade, o impacto do RPG e o uso na educação, um rolador de dados e a bibliografia. Visual em tons escuros com detalhes dourados e um dado de vinte faces que pode ser rolado. Também pode ser encontrado como site sobre jogos de interpretação de papéis.">
+<meta name="claude:search" content="Site informativo em português sobre RPGs de mesa e criatividade. Tem um guia para começar a jogar, páginas sobre criatividade, o impacto do RPG e o uso na educação, e a bibliografia. Visual em tons escuros com detalhes dourados e um dado de vinte faces que pode ser rolado. Também pode ser encontrado como site sobre jogos de interpretação de papéis.">
 <style>
 
 /* Cores do site (claro e escuro). Mexendo aqui, muda o site inteiro. */
@@ -261,7 +261,7 @@ nav a[aria-current="page"] {
   color:#17323c;
 }
 
-/* Cartões, caixas de dica, glossário e rolador de dados */
+/* Cartões e caixas de dica */
 .cards {
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));
@@ -305,42 +305,6 @@ nav a[aria-current="page"] {
 ol.passos li {
   margin-bottom:.6rem;
 }
-.glos dt {
-  font-weight:bold;
-  margin-top:.9rem;
-  color:var(--accent);
-}
-.glos dd {
-  margin:.1rem 0 0;
-}
-.dados-botoes {
-  display:flex;
-  flex-wrap:wrap;
-  gap:.6rem;
-  margin:1rem 0;
-}
-.dados-botoes button {
-  font:inherit;
-  font-weight:bold;
-  padding:.55rem 1.1rem;
-  border-radius:999px;
-  border:2px solid var(--accent);
-  background:transparent;
-  color:var(--accent);
-  cursor:pointer;
-}
-.dados-botoes button:hover {
-  background:var(--accent);
-  color:var(--paper);
-}
-.dados-res {
-  font-size:4.5rem;
-  font-weight:bold;
-  text-align:center;
-  color:var(--accent);
-  line-height:1.2;
-  margin:.5rem 0;
-}
 .tabela-wrap .legenda {
   font-weight:bold;
   margin-bottom:.5rem;
@@ -375,6 +339,25 @@ table.quadro tbody td:first-child {
   color:var(--accent);
   white-space:nowrap;
 }
+
+/* Tela cheia: o site ocupa a largura toda e o rodapé sempre fica no fim da tela */
+html {
+  height:100%;
+}
+body {
+  min-height:100%;
+  display:flex;
+  flex-direction:column;
+}
+main {
+  flex:1;
+}
+.wrap {
+  max-width:none;
+  width:100%;
+  margin:0;
+  padding:0 clamp(1.25rem, 6vw, 5rem);
+}
 </style>
 </head>
 <body>
@@ -397,11 +380,9 @@ table.quadro tbody td:first-child {
       <a href="#inicio">Início</a>
       <a href="#o-que-e-rpg">O que é RPG</a>
       <a href="#como-comecar">Como começar</a>
-      <a href="#glossario">Glossário</a>
       <a href="#criatividade">Criatividade</a>
       <a href="#impacto">Impacto</a>
       <a href="#educacao">Educação</a>
-      <a href="#dados">Dados</a>
       <a href="#sobre">Sobre</a>
       <a href="#bibliografia">Bibliografia</a>
     </nav>
@@ -421,7 +402,7 @@ table.quadro tbody td:first-child {
       <div class="card"><strong>Do final dos anos 1990 aos anos 2000</strong><span>Foi o período de auge das publicações nacionais de RPG de mesa (PEIXOTO FILHO; ALBUQUERQUE, 2021).</span></div>
       <div class="card"><strong>Mais ideias diferentes</strong><span>Em um estudo, jogadores de RPG de mesa foram melhores em testes de pensamento divergente (CHUNG, 2013).</span></div>
     </div>
-    <p class="nota">Quer experimentar? Veja <a href="#como-comecar">como começar</a> ou role um dado na página <a href="#dados">Dados</a>.</p>
+    <p class="nota">Quer experimentar? Veja <a href="#como-comecar">como começar</a>.</p>
     <p class="nota">Este site é o produto de um Trabalho de Conclusão de Curso. Saiba mais na página <a href="#sobre">Sobre o projeto</a>.</p>
   </section>
 
@@ -528,28 +509,9 @@ table.quadro tbody td:first-child {
       <li>O mestre apresenta a situação inicial, e os jogadores dizem o que seus personagens fazem.</li>
       <li>Quando o resultado é incerto, rola-se um dado, e o mestre narra as consequências. A história segue assim até o fim da aventura.</li>
     </ol>
-    <div class="dica"><strong>Dica para a primeira vez</strong>Comece com uma aventura curta, de uma única sessão, e use só as regras de que precisar. O mais importante é construir a história em conjunto. Ficou na dúvida sobre algum termo? Veja o <a href="#glossario">Glossário</a>.</div>
+    <div class="dica"><strong>Dica para a primeira vez</strong>Comece com uma aventura curta, de uma única sessão, e use só as regras de que precisar. O mais importante é construir a história em conjunto.</div>
   </section>
 
-  <!-- Página: Glossário -->
-  <section id="glossario" hidden>
-    <h2>Glossário</h2>
-    <p class="sem-recuo">Alguns termos que aparecem em qualquer mesa de RPG.</p>
-    <dl class="glos">
-      <dt>Mestre</dt><dd>Participante que narra a aventura, descreve o cenário e interpreta os personagens que não são dos jogadores.</dd>
-      <dt>Jogador</dt><dd>Participante que interpreta um personagem e decide o que ele faz.</dd>
-      <dt>Personagem</dt><dd>Figura da história criada e interpretada por um jogador.</dd>
-      <dt>Ficha</dt><dd>Folha com as informações do personagem, como atributos e habilidades.</dd>
-      <dt>Sistema</dt><dd>Conjunto de regras que organiza o jogo, geralmente reunido em livros.</dd>
-      <dt>Aventura</dt><dd>História preparada pelo mestre para o grupo jogar.</dd>
-      <dt>Sessão</dt><dd>Cada encontro do grupo para jogar.</dd>
-      <dt>Campanha</dt><dd>Aventura longa, jogada ao longo de várias sessões.</dd>
-      <dt>One-shot</dt><dd>Aventura curta, jogada em uma única sessão.</dd>
-      <dt>NPC</dt><dd>Sigla de “personagem não jogador” (non-player character), isto é, um personagem interpretado pelo mestre.</dd>
-      <dt>Dados</dt><dd>Usados para decidir resultados incertos. O número depois do “d” indica as faces: d6 tem 6, d20 tem 20.</dd>
-    </dl>
-    <div class="fonte">Fonte: elaborado pelo autor, com base em O QUE... ([s.d.]).</div>
-  </section>
 
   <!-- Página: RPG na educação -->
   <section id="educacao" hidden>
@@ -559,20 +521,11 @@ table.quadro tbody td:first-child {
     <div class="dica"><strong>Um cuidado</strong>Muitos estudos usam o RPG para ensinar um conteúdo e não medem a criatividade diretamente. Por isso, eles mostram usos possíveis do jogo, mas não provam, sozinhos, o efeito que este site investiga. Veja os limites na página <a href="#impacto">Impacto do RPG</a>.</div>
   </section>
 
-  <!-- Página: Rolador de dados -->
-  <section id="dados" hidden>
-    <h2>Rolador de dados</h2>
-    <p class="sem-recuo">Escolha um dado e role. Os últimos resultados aparecem logo abaixo.</p>
-    <div class="dados-botoes" id="dados-botoes"></div>
-    <div class="dados-res" id="dados-res" aria-live="polite">–</div>
-    <p class="nota" id="dados-msg">Nenhuma rolagem ainda.</p>
-    <p class="nota" id="dados-hist"></p>
-  </section>
 
   <!-- Página: Sobre o projeto -->
   <section id="sobre" hidden>
     <h2>Sobre o projeto</h2>
-    <p>Este site é o produto do Trabalho de Conclusão de Curso de Leonel Oliveira Loureiro, do Curso Técnico em Informática para Internet do Serviço Nacional de Aprendizagem Industrial (Senai), com orientação de Melke de Souza Farias.</p>
+    <p>Este site é o produto do Trabalho de Conclusão de Curso de Leonel Oliveira Loureiro, do Curso Técnico em Informática para Internet do Centro de Educação Profissional Ezequiel Ferreira Lima (CEPEF), em Campo Grande - MS, com orientação dos tutores Prof. Esp. Fábio Alexandre Muller, Prof. Claudio Cesar Amado e Prof. Esp. Melke de Souza Farias.</p>
     <p>O objetivo é reunir, de forma simples e com fontes, informações sobre o impacto dos RPGs de mesa nas capacidades criativas. O tema nasceu da vivência do autor como jogador e mestre e da observação de como o jogo estimula a criação de ideias.</p>
     <p>O desenvolvimento contou com o apoio de uma ferramenta de inteligência artificial (Claude), usada para organizar a estrutura, redigir os textos a partir das orientações do autor e programar o site.</p>
   </section>
@@ -600,23 +553,21 @@ table.quadro tbody td:first-child {
 
 <!-- Rodapé -->
 <footer>
-  <div class="wrap">Produto do Trabalho de Conclusão de Curso, Curso Técnico em Informática para Internet, Serviço Nacional de Aprendizagem Industrial (Senai).</div>
+  <div class="wrap">Produto do Trabalho de Conclusão de Curso, Curso Técnico em Informática para Internet, Centro de Educação Profissional Ezequiel Ferreira Lima (CEPEF).</div>
 </footer>
 
 <script>
   // Navegação: o site é uma página só, e cada "página" é uma <section>.
   // O que vem depois do # no endereço diz qual seção aparece.
   (function () {
-    var paginas = ["inicio", "o-que-e-rpg", "como-comecar", "glossario", "criatividade", "impacto", "educacao", "dados", "sobre", "bibliografia"];
+    var paginas = ["inicio", "o-que-e-rpg", "como-comecar", "criatividade", "impacto", "educacao", "sobre", "bibliografia"];
     var titulos = {
       "inicio": "Início",
       "o-que-e-rpg": "O que é RPG de mesa",
       "como-comecar": "Como começar",
-      "glossario": "Glossário",
       "criatividade": "Criatividade",
       "impacto": "Impacto do RPG",
       "educacao": "RPG na educação",
-      "dados": "Rolador de dados",
       "sobre": "Sobre o projeto",
       "bibliografia": "Bibliografia"
     };
@@ -690,40 +641,6 @@ table.quadro tbody td:first-child {
           numeroNoDado.textContent = "";
         }, 5000);
       })();
-    });
-  })();
-</script>
-<script>
-  // Rolador de dados da página "Dados"
-  (function () {
-    var area = document.getElementById("dados-botoes");
-    var resultado = document.getElementById("dados-res");
-    var mensagem = document.getElementById("dados-msg");
-    var historico = document.getElementById("dados-hist");
-    var rolagens = [];
-
-    // um botão pra cada dado
-    [4, 6, 8, 10, 12, 20, 100].forEach(function (faces) {
-      var botao = document.createElement("button");
-      botao.type = "button";
-      botao.textContent = "d" + faces;
-
-      botao.addEventListener("click", function () {
-        var numero = Math.floor(Math.random() * faces) + 1;
-        resultado.textContent = numero;
-
-        var extra = ".";
-        if (faces === 20 && numero === 20) extra = ". Crítico!";
-        if (faces === 20 && numero === 1) extra = ". Falha crítica…";
-        mensagem.textContent = "Você rolou um d" + faces + ": " + numero + extra;
-
-        // guarda só as 8 últimas rolagens
-        rolagens.unshift("d" + faces + ": " + numero);
-        rolagens = rolagens.slice(0, 8);
-        historico.textContent = "Últimas rolagens: " + rolagens.join(" · ");
-      });
-
-      area.appendChild(botao);
     });
   })();
 </script>
